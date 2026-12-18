@@ -19,6 +19,8 @@ if (!is_logged_in()) {
     <script src="js/app.js" defer></script>
 
     <!-- each person adds the script for their own pages below this line -->
+    <script src="js/dashboard.js" defer></script>
+    <script src="js/new_contact.js" defer></script>
 </head>
 <body>
 

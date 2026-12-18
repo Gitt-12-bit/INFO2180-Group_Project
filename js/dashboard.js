@@ -1,92 +1,93 @@
-// Dashboard / Home screen.
-// Call loadDashboard() from the shared page loader (part A) to render into #content.
-// "View" links call loadContactDetails(id) from part C if it exists.
+/* Runs after app.js has loaded pages/home.php into the main area */
+/* app.js calls window.pageScripts.home() because the page name is "home" */
+window.pageScripts = window.pageScripts || {};
 
-function escapeHtml(text) {
-  const div = document.createElement('div');
-  div.textContent = text == null ? '' : String(text);
-  return div.innerHTML;
-}
+window.pageScripts.home = function () {
 
-function loadDashboard() {
-  const content = document.getElementById('content');
-  content.innerHTML = `
-    <div class="page-header">
-      <h1>Dashboard</h1>
-      <button id="add-contact-btn" class="btn btn-primary">+ Add Contact</button>
-    </div>
-    <div class="card">
-      <div class="filters">
-        <strong>Filter By:</strong>
-        <a href="#" class="filter active" data-filter="all">All</a>
-        <a href="#" class="filter" data-filter="sales">Sales Leads</a>
-        <a href="#" class="filter" data-filter="support">Support</a>
-        <a href="#" class="filter" data-filter="mine">Assigned to me</a>
-      </div>
-      <div id="contacts-message"></div>
-      <table class="contacts-table">
-        <thead>
-          <tr><th>Name</th><th>Email</th><th>Company</th><th>Type</th><th></th></tr>
-        </thead>
-        <tbody id="contacts-body"></tbody>
-      </table>
-    </div>
-  `;
+    const body = document.getElementById("contacts-body");
+    const message = document.getElementById("contacts-message");
+    const filterLinks = document.querySelectorAll(".filter");
 
-  document.getElementById('add-contact-btn').addEventListener('click', loadNewContact);
+    /* turns text into safe html so a name like <b> shows as plain text */
+    function escapeHtml(text) {
+        const div = document.createElement("div");
+        div.textContent = text == null ? "" : String(text);
+        return div.innerHTML;
+    }
 
-  document.querySelectorAll('.filter').forEach(link => {
-    link.addEventListener('click', event => {
-      event.preventDefault();
-      document.querySelectorAll('.filter').forEach(l => l.classList.remove('active'));
-      link.classList.add('active');
-      fetchContacts(link.dataset.filter);
-    });
-  });
+    /* builds one table row for one contact */
+    /* data-page / data-params make app.js load pages/contact.php?id=... (part C's page) */
+    function buildRow(contact) {
+        const fullName = contact.title + " " + contact.firstname + " " + contact.lastname;
+        const badgeClass = contact.type === "Sales Lead" ? "badge-sales" : "badge-support";
+        const id = Number(contact.id);
 
-  fetchContacts('all');
-}
+        return "<tr>" +
+            '<td><a href="#" data-page="contact" data-params="id=' + id + '"><strong>' + escapeHtml(fullName) + "</strong></a></td>" +
+            "<td>" + escapeHtml(contact.email) + "</td>" +
+            "<td>" + escapeHtml(contact.company) + "</td>" +
+            '<td><span class="badge ' + badgeClass + '">' + escapeHtml(contact.type.toUpperCase()) + "</span></td>" +
+            '<td><a href="#" data-page="contact" data-params="id=' + id + '">View</a></td>' +
+            "</tr>";
+    }
 
-function fetchContacts(filter) {
-  const body = document.getElementById('contacts-body');
-  const message = document.getElementById('contacts-message');
-  message.textContent = 'Loading...';
+    /* asks api/contacts_list.php for the contacts and fills the table - no page refresh */
+    function loadContacts(filter) {
+        message.textContent = "Loading...";
+        message.className = "";
 
-  fetch('api/contacts_list.php?filter=' + encodeURIComponent(filter))
-    .then(response => response.json())
-    .then(data => {
-      if (!data.success) {
-        message.textContent = data.message || 'Could not load contacts.';
-        body.innerHTML = '';
-        return;
-      }
-      message.textContent = data.contacts.length ? '' : 'No contacts found.';
-      body.innerHTML = data.contacts.map(renderContactRow).join('');
+        fetch("api/contacts_list.php?filter=" + encodeURIComponent(filter))
+            .then(function (response) {
 
-      body.querySelectorAll('.view-link').forEach(link => {
-        link.addEventListener('click', event => {
-          event.preventDefault();
-          if (typeof loadContactDetails === 'function') {
-            loadContactDetails(link.dataset.id);
-          }
+                /* 401 means the session ended - go back to the login screen */
+                if (response.status === 401) {
+                    window.location.href = "login.php";
+                    return null;
+                }
+
+                return response.json();
+            })
+            .then(function (data) {
+
+                if (data === null) {
+                    return;
+                }
+
+                if (!data.success) {
+                    body.innerHTML = "";
+                    showMessage(message, data.message, false);
+                    return;
+                }
+
+                body.innerHTML = data.contacts.map(buildRow).join("");
+
+                if (data.contacts.length === 0) {
+                    message.textContent = "No contacts found.";
+                } else {
+                    message.textContent = "";
+                }
+            })
+            .catch(function (error) {
+                body.innerHTML = "";
+                showMessage(message, "There was a problem loading the contacts.", false);
+                console.log(error);
+            });
+    }
+
+    /* clicking a filter link highlights it and reloads the table */
+    filterLinks.forEach(function (link) {
+        link.addEventListener("click", function (event) {
+            event.preventDefault();
+
+            filterLinks.forEach(function (other) {
+                other.classList.remove("active");
+            });
+            link.classList.add("active");
+
+            loadContacts(link.dataset.filter);
         });
-      });
-    })
-    .catch(() => {
-      message.textContent = 'Network error. Please try again.';
     });
-}
 
-function renderContactRow(c) {
-  const typeClass = c.type === 'Sales Lead' ? 'badge-sales' : 'badge-support';
-  const fullName = `${c.title} ${c.firstname} ${c.lastname}`;
-  return `
-    <tr>
-      <td><a href="#" class="view-link" data-id="${Number(c.id)}"><strong>${escapeHtml(fullName)}</strong></a></td>
-      <td>${escapeHtml(c.email)}</td>
-      <td>${escapeHtml(c.company)}</td>
-      <td><span class="badge ${typeClass}">${escapeHtml(c.type.toUpperCase())}</span></td>
-      <td><a href="#" class="view-link" data-id="${Number(c.id)}">View</a></td>
-    </tr>
-  `;
-}
+    /* show every contact when the dashboard first opens */
+    loadContacts("all");
+};

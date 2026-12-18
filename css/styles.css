@@ -245,3 +245,12 @@ textarea:focus {
         width: 100%;
     }
 }
+
+/* Dashboard filters and type badges */
+.filters { margin-bottom: 16px; }
+.filters strong { margin-right: 12px; }
+.filters .filter { margin-right: 14px; padding-bottom: 4px; color: #6b7280; text-decoration: none; }
+.filters .filter.active { color: #4f46e5; border-bottom: 2px solid #4f46e5; }
+.badge { display: inline-block; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; }
+.badge-sales { background-color: #fde047; color: #713f12; }
+.badge-support { background-color: #4f46e5; color: #ffffff; }

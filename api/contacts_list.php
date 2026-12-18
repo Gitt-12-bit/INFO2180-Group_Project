@@ -1,18 +1,13 @@
 <?php
 // Returns contacts as JSON, optionally filtered.
 // GET ?filter=all | sales | support | mine
-// Requires includes/db.php (from part A) to define $pdo (a PDO connection).
-
-session_start();
-header('Content-Type: application/json');
-
-if (!isset($_SESSION['user_id'])) {
-    http_response_code(401);
-    echo json_encode(['success' => false, 'message' => 'Not logged in.']);
-    exit;
-}
+// Uses part A's includes/db.php ($conn) and includes/functions.php (require_login_json).
 
 require_once __DIR__ . '/../includes/db.php';
+require_once __DIR__ . '/../includes/functions.php';
+
+header('Content-Type: application/json');
+require_login_json();
 
 $filter = $_GET['filter'] ?? 'all';
 
@@ -41,7 +36,7 @@ switch ($filter) {
 $sql .= " ORDER BY lastname, firstname";
 
 try {
-    $stmt = $pdo->prepare($sql);
+    $stmt = $conn->prepare($sql);
     $stmt->execute($params);
     $contacts = $stmt->fetchAll(PDO::FETCH_ASSOC);
     echo json_encode(['success' => true, 'contacts' => $contacts]);

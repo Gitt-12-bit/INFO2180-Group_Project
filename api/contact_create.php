@@ -1,27 +1,21 @@
 <?php
 // Creates a new contact from a POSTed form.
-// Requires includes/db.php (from part A) to define $pdo (a PDO connection).
+// Uses part A's includes/db.php ($conn) and includes/functions.php (require_login_json, clean_input).
 
-session_start();
+require_once __DIR__ . '/../includes/db.php';
+require_once __DIR__ . '/../includes/functions.php';
+
 header('Content-Type: application/json');
-
-if (!isset($_SESSION['user_id'])) {
-    http_response_code(401);
-    echo json_encode(['success' => false, 'errors' => ['You must be logged in.']]);
-    exit;
-}
+require_login_json();
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
-    echo json_encode(['success' => false, 'errors' => ['Invalid request method.']]);
-    exit;
+    send_json(false, 'Invalid request method.');
 }
 
-require_once __DIR__ . '/../includes/db.php';
-
-// Sanitize: trim and strip tags. Output is escaped again when displayed.
+// Sanitize with A's helper: trim and strip tags. Output is escaped again when displayed.
 function clean($value) {
-    return trim(strip_tags((string) $value));
+    return clean_input($value);
 }
 
 $title      = clean($_POST['title'] ?? '');
@@ -68,7 +62,7 @@ if (!in_array($type, $allowedTypes, true)) {
 if ($assignedTo === false || $assignedTo === null) {
     $errors[] = 'Please choose a user to assign this contact to.';
 } else {
-    $check = $pdo->prepare("SELECT COUNT(*) FROM users WHERE id = :id");
+    $check = $conn->prepare("SELECT COUNT(*) FROM users WHERE id = :id");
     $check->execute([':id' => $assignedTo]);
     if ((int) $check->fetchColumn() === 0) {
         $errors[] = 'The selected user does not exist.';
@@ -77,12 +71,13 @@ if ($assignedTo === false || $assignedTo === null) {
 
 if ($errors) {
     http_response_code(422);
-    echo json_encode(['success' => false, 'errors' => $errors]);
+    // 'message' follows the group's { success, message } format; 'errors' lets the form show a list.
+    echo json_encode(['success' => false, 'message' => implode(' ', $errors), 'errors' => $errors]);
     exit;
 }
 
 try {
-    $stmt = $pdo->prepare(
+    $stmt = $conn->prepare(
         "INSERT INTO contacts
             (title, firstname, lastname, email, telephone, company, type,
              assigned_to, created_by, created_at, updated_at)
@@ -105,9 +100,9 @@ try {
     echo json_encode([
         'success' => true,
         'message' => 'Contact added successfully.',
-        'id'      => (int) $pdo->lastInsertId(),
+        'id'      => (int) $conn->lastInsertId(),
     ]);
 } catch (PDOException $e) {
     http_response_code(500);
-    echo json_encode(['success' => false, 'errors' => ['Could not save the contact. Please try again.']]);
+    send_json(false, 'Could not save the contact. Please try again.');
 }
