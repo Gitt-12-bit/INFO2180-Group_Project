@@ -1,0 +1,247 @@
+/* shared styles for the whole crm - everyone can use these classes */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    color: #1f2937;
+    background-color: #f3f4f6;
+}
+
+/* dark bar across the top of every page */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 56px;
+    padding: 0 24px;
+    background-color: #1f2937;
+    color: #ffffff;
+}
+
+.logo {
+    font-weight: bold;
+}
+
+/* ---------- login page ---------- */
+
+.login-page {
+    background-color: #ffffff;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 360px;
+    margin: 60px auto 0;
+    text-align: center;
+}
+
+.login-box input {
+    display: block;
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+.login-footer {
+    margin-top: 60px;
+    text-align: center;
+    font-size: 12px;
+    color: #6b7280;
+}
+
+/* ---------- layout after logging in ---------- */
+
+/* sidebar on the left, page content on the right */
+.layout {
+    display: flex;
+    min-height: calc(100vh - 56px);
+}
+
+.sidebar {
+    width: 200px;
+    padding: 20px 12px;
+    background-color: #ffffff;
+    border-right: 1px solid #e5e7eb;
+}
+
+.sidebar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.sidebar a {
+    display: block;
+    padding: 8px 12px;
+    border-radius: 6px;
+    color: #1f2937;
+    text-decoration: none;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background-color: #eef2ff;
+    color: #4f46e5;
+}
+
+/* line above the logout link to separate it */
+.sidebar .logout {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #e5e7eb;
+}
+
+/* the main area where app.js puts each page */
+#content {
+    flex: 1;
+    padding: 24px 32px;
+}
+
+/* page title on the left, button on the right */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.page-header h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+/* white box that holds forms and tables */
+.card {
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* ---------- forms ---------- */
+
+/* two columns of fields like the wireframes */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 24px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: inherit;
+    background-color: #ffffff;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid #c7d2fe;
+    border-color: #4f46e5;
+}
+
+.form-actions {
+    margin-top: 20px;
+    text-align: right;
+}
+
+/* small grey hint under a field */
+.hint {
+    margin-top: 4px;
+    font-size: 12px;
+    color: #6b7280;
+}
+
+/* ---------- buttons ---------- */
+
+.btn {
+    display: inline-block;
+    padding: 9px 18px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background-color: #4f46e5;
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: #4338ca;
+}
+
+.btn-full {
+    width: 100%;
+}
+
+/* ---------- tables ---------- */
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.data-table th,
+.data-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.data-table th {
+    font-size: 13px;
+    color: #374151;
+}
+
+/* ---------- feedback messages ---------- */
+
+.message {
+    margin-top: 16px;
+    padding: 10px 14px;
+    border-radius: 6px;
+}
+
+.message.success {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.message.error {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+/* stack the form into one column on small screens */
+@media (max-width: 700px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+}
