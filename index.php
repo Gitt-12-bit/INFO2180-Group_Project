@@ -19,6 +19,7 @@ if (!is_logged_in()) {
     <script src="js/app.js" defer></script>
 
     <!-- each person adds the script for their own pages below this line -->
+    <script src="js/users.js" defer></script>
 </head>
 <body>
 
