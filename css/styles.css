@@ -194,6 +194,43 @@ textarea:focus {
     width: 100%;
 }
 
+/*Dashboard filters*/
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.filters strong {
+    margin-right: 4px;
+    font-size: 14px;
+    color: #374151;
+}
+
+.filters .filter {
+    padding: 6px 14px;
+    border-radius: 999px;
+    background-color: #f3f4f6;
+    color: #4b5563;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.filters .filter:hover {
+    background-color: #eef2ff;
+    color: #02478c;
+}
+
+.filters .filter.active {
+    background-color: #02478c;
+    color: #ffffff;
+    font-weight: bold;
+}
+
 /* ---------- tables ---------- */
 
 .data-table {
@@ -213,6 +250,31 @@ textarea:focus {
     color: #374151;
 }
 
+.data-table a {
+    color: #4f46e5;
+    text-decoration: none;
+}
+
+.data-table a:hover {
+    text-decoration: underline;
+}
+
+.data-table tbody tr:hover {
+    background-color: #f9fafb;
+}
+
+/*Type badges*/
+.badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.badge-sales { background-color: #fde047; color: #713f12;}
+.badge-support { background-color: #4f46e5; color: #ffffff;}
+
 /* ---------- feedback messages ---------- */
 
 .message {
@@ -231,6 +293,52 @@ textarea:focus {
     color: #991b1b;
 }
 
+/*Contact details page*/
+.contact-header {align-items: flex-start;}
+.contact-header .hint {margin: 2px 0;}
+.contact-actions {display: flex; gap: 8px;}
+
+/*Button design*/
+.btn-assign {background-color: #22c55e; color: #ffffff;}
+.btn-sales {background-color: #facc15; color: #713f12;}
+.btn-support {background-color: #4f46e5; color: #ffffff;}
+.btn:disabled {opacity: 0.6; cursor: not-allowed;}
+
+/*Spacing between white boxes on the page*/
+#contact-details .card {margin-top: 20px;}
+#contact-details .card:first-of-type {margin-top: 0;}
+
+.contact-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 24px;
+}
+
+.info-label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #6b7280;
+}
+
+.notes-card h2 {margin: 0 0 16px; font-size: 18px;}
+.note {margin-bottom: 18px;}
+.note p {margin: 4px 0; white-space: pre-wrap;}
+
+.note-form {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.note-form label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
 /* stack the form into one column on small screens */
 @media (max-width: 700px) {
     .form-grid {
@@ -243,5 +351,14 @@ textarea:focus {
 
     .sidebar {
         width: 100%;
+    }
+
+    .contact-info{
+        grid-template-columns: 1fr;
+    }
+
+    .contact-header{
+        flex-direction: column;
+        gap: 12px;
     }
 }

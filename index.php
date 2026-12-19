@@ -20,6 +20,11 @@ if (!is_logged_in()) {
 
     <!-- each person adds the script for their own pages below this line -->
     <script src="js/users.js" defer></script>
+    <script src="js/dashboard.js" defer></script>
+    <script src="js/new_contact.js" defer></script>
+
+    <!--contact details page: assigned to me, switch type and notes features-->
+    <script src="js/contact_view.js" defer></script>
 </head>
 <body>
 
