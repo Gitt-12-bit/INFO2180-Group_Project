@@ -55,11 +55,11 @@ If your MySQL user isn't `root` with no password, change it in `includes/db.php`
 
 | Sidebar link | File | Who |
 |---|---|---|
-| Home | `pages/home.php` | B |
-| New Contact | `pages/new_contact.php` | B |
-| (View link) | `pages/contact_details.php?id=...` | C |
-| Users | `pages/users.php` | A |
-| + Add User | `pages/new_user.php` | A |
+| Home | `pages/home.php` | Azaria Da Silva |
+| New Contact | `pages/new_contact.php` | Azaria Da Silva |
+| (View link) | `pages/contact_details.php?id=...` | Aaron Gittens |
+| Users | `pages/users.php` | DeJhon Blake |
+| + Add User | `pages/new_user.php` | DeJhon Blake |
 
 ## Useful CSS classes
 
