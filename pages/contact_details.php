@@ -13,7 +13,7 @@ function h($v) {return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');}
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 if (!$id || $id < 1){
     http_response_code(400);
-    exit('<p class="message-error">Invalid contact.</p>');
+    exit('<p class="message error">Invalid contact.</p>');
 }
 
 //get the contact plus the names of who created it and who they are assigned to
@@ -32,7 +32,7 @@ $contact = $stmt->fetch(PDO::FETCH_ASSOC);
 //gives 400 error since app.js shows "page not built yet" for a 404 error code
 if (!$contact){
     http_response_code(400);
-    exit('<p class="message-error">Contact not found.</p>');
+    exit('<p class="message error">Contact not found.</p>');
 }
 
 //gets the notes for the contact with the name of who wrote each one
@@ -88,7 +88,7 @@ $switchClass = $isSalesLead ? 'btn-support' : 'btn-sales';
                 <div class="note">
                     <strong><?= h($note['author'] ?? 'Unknown'); ?></strong>
                     <p><?= h($note['comment']); ?></p>
-                    <span class="hint"><?= h(date('F j, Y, g:ia', strtotime($note['created_at']))); ?></span>
+                    <span class="hint"><?= h(date('F j, Y \a\t g:ia', strtotime($note['created_at']))); ?></span>
                 </div>
             <?php endforeach; ?>
         </div>
@@ -96,7 +96,7 @@ $switchClass = $isSalesLead ? 'btn-support' : 'btn-sales';
         <p class="hint" id="no-notes" <?= $notes ? 'style="display:none;"' : '' ?>>No notes yet.</p>
 
         <div class="note-form">
-            <label for="note-csomment">Add a note about <?= h($contact['firstname']); ?></label>
+            <label for="note-comment">Add a note about <?= h($contact['firstname']); ?></label>
             <textarea id="note-comment" rows="4" maxlength="2000" placeholder="Enter details here"></textarea>
             <div class="form-actions">
                 <button type="button" class="btn btn-primary" id="btn-add-note">Add Note</button>
