@@ -16,7 +16,7 @@ window.pageScripts.home = function () {
     }
 
     /* builds one table row for one contact */
-    /* data-page / data-params make app.js load pages/contact.php?id=... (part C's page) */
+    /* data-page / data-params make app.js load pages/contact_details.php?id=... (part C's page) */
     function buildRow(contact) {
         const fullName = contact.title + " " + contact.firstname + " " + contact.lastname;
         const badgeClass = contact.type === "Sales Lead" ? "badge-sales" : "badge-support";

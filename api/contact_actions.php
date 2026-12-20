@@ -78,7 +78,9 @@ try {
     }
     else if ($action === 'add_note') {
         /*clean_input trims and removes tags. It is escaped again when displayed*/
-        $comment = clean_input($_POST['comment'] ?? '');
+        /* only trim the note - strip_tags would delete text after a < e.g. "under <500" */
+        /* it is still safe because h() and textContent escape it when it is shown */
+        $comment = trim($_POST['comment'] ?? '');
         if (empty($comment)) {
             respond(false, 'Please enter a note before saving.', [], 422);
         }

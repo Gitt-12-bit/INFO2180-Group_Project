@@ -43,7 +43,7 @@ If your MySQL user isn't `root` with no password, change it in `includes/db.php`
    ```js
    window.pageScripts = window.pageScripts || {};
    window.pageScripts.contact = function (params) {
-       /* runs after pages/contact.php has loaded */
+       /* runs after pages/contact_details.php has loaded */
    };
    ```
    and add your script to `index.php` under the comment in the head
@@ -57,7 +57,7 @@ If your MySQL user isn't `root` with no password, change it in `includes/db.php`
 |---|---|---|
 | Home | `pages/home.php` | B |
 | New Contact | `pages/new_contact.php` | B |
-| (View link) | `pages/contact.php?id=...` | C |
+| (View link) | `pages/contact_details.php?id=...` | C |
 | Users | `pages/users.php` | A |
 | + Add User | `pages/new_user.php` | A |
 
